@@ -1262,7 +1262,7 @@
       };
       const { error } = await sb.from("splits").insert(row);
       if (error) { console.warn(error); showToast("Не удалось создать сплит"); return; }
-      const link = "https://t.me/bank_of_ilya_bot?startapp=" + shortId;
+      const link = "https://t.me/BankofIlya_bot/Aero?startapp=" + shortId;
       const shareText = "Счёт «" + note + "» на " + Math.round(rub).toLocaleString("ru-RU") + " ₽\nОткрой и нажми «Я в доле»:\n" + link;
       try {
         if (window.Telegram?.WebApp?.openTelegramLink) window.Telegram.WebApp.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(shareText));
@@ -1922,7 +1922,7 @@
 
       document.getElementById("wishAddBtn").addEventListener("click", openWishAdd);
       document.getElementById("wishShareBtn").addEventListener("click", () => {
-        const link = "https://t.me/bank_of_ilya_bot?startapp=wish_" + encodeURIComponent(state.username);
+        const link = "https://t.me/BankofIlya_bot/Aero?startapp=wish_" + encodeURIComponent(state.username);
         const shareText = "Вишлист @" + state.username + " в Bank of Ilya\n" + link;
         try {
           if (window.Telegram?.WebApp?.openTelegramLink)
@@ -2144,7 +2144,7 @@
         const { error } = await sb.from("meter_readings").insert(row);
         if (error) { console.warn(error); showToast("Не удалось отправить показания"); return; }
         await notifyTelegram({ type: "meter_sent", reading_id: id, diff: diffText, photo_urls });
-        const link = "https://t.me/bank_of_ilya_bot?startapp=" + id;
+        const link = "https://t.me/BankofIlya_bot/Aero?startapp=" + id;
         try {
           if (window.Telegram?.WebApp?.openTelegramLink)
             window.Telegram.WebApp.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Показания счётчиков " + diffText));
