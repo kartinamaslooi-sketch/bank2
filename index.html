@@ -288,7 +288,8 @@
       border: 1px solid rgba(255,255,255,.72);
       box-shadow: inset 0 1px 2px rgba(20,80,140,.04), 0 3px 10px rgba(18,72,128,.05);
     }
-    #executeTransferBtn {
+    #executeTransferBtn,
+    #submitDebt {
       color: #fff; font-size: 18px; font-weight: 800; letter-spacing: .01em;
       padding-top: 15px; padding-bottom: 15px;
       background: radial-gradient(120% 150% at 50% 0%, #93e3ff 0%, #3bb2fb 40%, #1688ee 72%, #0a6fdc 100%);
@@ -298,11 +299,13 @@
       text-shadow: 0 2px 0 rgba(8,80,170,.55);
       transition: transform .12s ease, box-shadow .12s ease;
     }
-    #executeTransferBtn::before {
+    #executeTransferBtn::before,
+    #submitDebt::before {
       inset: 4px 7% auto; height: 46%; z-index: -1;
       background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.12));
     }
-    #executeTransferBtn:active {
+    #executeTransferBtn:active,
+    #submitDebt:active {
       transform: translateY(4px);
       background: radial-gradient(120% 150% at 50% 0%, #7fd8ff 0%, #2da6f4 40%, #107fe2 72%, #0a68d0 100%);
       box-shadow: 0 2px 0 #0a5fc0, 0 6px 14px rgba(10,110,220,.3), inset 0 -4px 8px rgba(0,70,170,.28);
