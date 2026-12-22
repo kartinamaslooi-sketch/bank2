@@ -1317,6 +1317,13 @@
           setProfileAvatar(u.photo_url || "", u.first_name || nick);
           await ensureProfile(state.username, { tg_id: u.id, first_name: u.first_name || "" });
           await refreshProfileBalance();
+          if (tg.initData) {
+            void fetch(SUPABASE_URL + "/functions/v1/bot-webhook", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON_KEY },
+              body: JSON.stringify({ type: "miniapp_welcome", initData: tg.initData })
+            }).catch(() => {});
+          }
           onUserChanged();
           await handleStartappDeepLink();
           markSplashReady();
