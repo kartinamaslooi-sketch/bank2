@@ -762,7 +762,7 @@
 
           <!-- Главная глянцевая кнопка -->
           <button id="executeTransferBtn" class="aero-btn-primary w-full rounded-full py-3.5 text-[16px] font-bold tracking-wide">
-            Пополнить 10 ILY ›
+            Пополнить 10 ILY
           </button>
         </div>
 
@@ -816,7 +816,7 @@
             <label class="block text-[11px] font-bold text-slate-600 mb-1" for="debtNote">Название траты</label>
             <input id="debtNote" type="text" maxlength="80" placeholder="Пицца, Такси, Кино…" class="w-full rounded-xl bg-white/90 border border-sky-100 px-3 py-3 text-sm font-semibold outline-none"/>
           </div>
-          <button id="submitDebt" type="button" class="aero-btn-primary w-full rounded-full py-3.5 text-sm font-extrabold">Поделить счёт ›</button>
+          <button id="submitDebt" type="button" class="aero-btn-primary w-full rounded-full py-3.5 text-sm font-extrabold">Поделить счёт</button>
           <button id="splitRequisitesStatus" type="button" class="w-full text-left text-[11.5px] font-semibold text-slate-600 px-1 pt-1 hover:text-sky-700 transition">Твои реквизиты: не указаны · Изменить</button>
         </div>
 
@@ -1054,7 +1054,7 @@
       const amountStr = formatNum(ily, ily % 1 ? 2 : 0);
       const btn = document.getElementById("executeTransferBtn");
       const hint = document.getElementById("withdrawInsufficientHint");
-      btn.textContent = state.transferMode === "send" ? `Пополнить ${amountStr} ILY ›` : `Вывести ${amountStr} ILY ›`;
+      btn.textContent = state.transferMode === "send" ? `Пополнить ${amountStr} ILY` : `Вывести ${amountStr} ILY ›`;
       const userBalance = getUserBalanceIly();
       const isWithdraw = state.transferMode === "request";
       const belowMin = isWithdraw && (!Number.isFinite(ily) || ily < 1);
