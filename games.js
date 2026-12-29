@@ -71,9 +71,19 @@
     if(u.protocol!=="https:"||!u.hostname||u.username||u.password)throw Error("Invalid launch URL");
     return {title:p.title,subtitle:p.subtitle,description:p.description,coverDataUrl:p.coverDataUrl,launchUrl:u.href};
   }
+  // Presentation only, after server refusal. Never log launch data or identifiers.
+  function rejectedSessionCaption(initData){
+    const params=new URLSearchParams(initData);
+    if(!params.has("signature"))return "Telegram не передал подпись запуска";
+    const issued=Number(params.get("auth_date"));
+    if(Number.isFinite(issued)&&issued>0&&Date.now()/1000-issued>600)return "Сеанс истёк: откройте заново";
+    return "Сеанс Telegram не подтверждён";
+  }
   async function checkAccess(){
     if(current!=="games"||card.dataset.state==="loading")return;
-    const initData=window.Telegram?.WebApp?.initData||"";
+    const webApp=window.Telegram?.WebApp;
+    if(!webApp){render("error","Telegram API не загрузился");return}
+    const initData=webApp.initData||"";
     if(typeof initData!=="string"||!initData){render("error","Откройте мини-приложение в Telegram");return}
     let url;
     try{url=endpoint()}catch{render("error","Сервис временно недоступен");return}
@@ -88,7 +98,7 @@
       const data=await response.json();
       if(run!==requestVersion||current!=="games")return;
       if(response.status===401&&data?.code==="telegram_auth_required"){
-        render("error","Сеанс Telegram: откройте заново");return;
+        render("error",rejectedSessionCaption(initData));return;
       }
       if(!response.ok||data?.status==="error"){render("error","Сервис временно недоступен");return}
       if(response.status===200&&data?.status==="locked"){render("locked");return}
