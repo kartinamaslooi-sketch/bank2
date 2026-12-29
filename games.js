@@ -88,7 +88,7 @@
       const data=await response.json();
       if(run!==requestVersion||current!=="games")return;
       if(response.status===401&&data?.code==="telegram_auth_required"){
-        render("error","Откройте мини-приложение в Telegram");return;
+        render("error","Сеанс Telegram: откройте заново");return;
       }
       if(!response.ok||data?.status==="error"){render("error","Сервис временно недоступен");return}
       if(response.status===200&&data?.status==="locked"){render("locked");return}
