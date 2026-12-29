@@ -3260,17 +3260,31 @@
       showModal("meterOwnerViewModal");
     }
 
+    let gamesPlainTabHintRead = false;
     async function handleStartappDeepLink() {
+      const initialNavigation = !gamesPlainTabHintRead;
+      gamesPlainTabHintRead = true;
       const param = getStartappParam();
       // BOI invite is a navigation hint only. The existing access endpoint verifies raw initData.
       const raw = window.Telegram?.WebApp?.initData;
-      const rawHint = typeof raw === "string" && raw.length <= 65536 ? new URLSearchParams(raw).get("start_param") : "";
+      const rawInspectable = typeof raw !== "string" || raw.length <= 65536;
+      const rawParams = typeof raw === "string" && rawInspectable ? new URLSearchParams(raw) : null;
+      const rawHint = rawParams?.get("start_param") || "";
       const gamesHint = /^boi_g_[A-Za-z0-9_-]{32}$/;
-      if (gamesHint.test(rawHint || "") || gamesHint.test(param)) {
+      if (gamesHint.test(rawHint) || gamesHint.test(param)) {
         window.dispatchEvent(new Event("boi:games-invite-hint"));
         return;
       }
-      if (!param) return;
+      if (!param) {
+        // A plain /games Web App button is a one-shot navigation hint, never a request for access.
+        if (initialNavigation && rawInspectable && !rawParams?.getAll("start_param").some(Boolean)) {
+          const query = new URLSearchParams(location.search);
+          const tabs = query.getAll("tab");
+          const hasStart = [...query.getAll("startapp"), ...query.getAll("tgWebAppStartParam")].some(Boolean);
+          if (!hasStart && tabs.length === 1 && tabs[0] === "games") switchTab("games");
+        }
+        return;
+      }
       if (param.startsWith("split_")) {
         switchTab("debts");
         await openSplitById(param);
