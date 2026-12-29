@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   // Set to the confirmed HTTPS endpoint only after the backend is deployed and verified.
-  const ACCESS_ENDPOINT = "";
+  const ACCESS_ENDPOINT = "https://telegram-v-obrabotke-production.up.railway.app/api/games/access";
   const $ = id => document.getElementById(id);
   const wrap=$("boiAppSwitch"),brand=$("boiBrandButton"),menu=$("boiAppMenu"),card=$("boiGamesCard"),
         title=$("boiGamesTitle"),caption=$("boiGamesCaption"),cover=$("boiGamesCover"),
