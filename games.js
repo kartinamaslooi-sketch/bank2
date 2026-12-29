@@ -51,7 +51,7 @@
     const inGames=name==="games";
     document.body.classList.toggle("boi-games-active",inGames);
     $("boiBrandCurrent").textContent=inGames?"games":"aero wallet";
-    choices.forEach(c=>{const selected=c.dataset.boiApp===(inGames?"games":"wallet");c.setAttribute("aria-current",String(selected));c.querySelector(".boi-choice-mark").textContent=selected?"✓":""});
+    choices.forEach(c=>{const selected=c.dataset.boiApp===(inGames?"games":"wallet");c.setAttribute("aria-current",String(selected))});
     openMenu(false);
   }
   function endpoint(){

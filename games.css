@@ -11,7 +11,6 @@ header .boi-brand-button {width:100%; min-width:0; white-space:nowrap; cursor:po
 .boi-app-choice {display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;text-align:left;border-radius:15px;padding:0 15px;font-size:15px;font-weight:650;color:#163851}
 .boi-app-choice+.boi-app-choice {margin-top:3px}
 .boi-app-choice:hover,.boi-app-choice[aria-current="true"] {background:rgba(249,253,255,.85);box-shadow:inset 0 0 0 1px white}
-.boi-choice-mark {font-size:18px;color:#0aa7df;font-weight:750}
 #tab-games {margin-inline:-2px;padding-top:24px;padding-bottom:24px}
 .boi-games-active .bottom-nav {display:none!important}
 .boi-games-active .app-shell>main {padding-bottom:32px}
