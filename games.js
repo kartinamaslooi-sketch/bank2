@@ -73,11 +73,17 @@
   }
   // Presentation only, after server refusal. Never log launch data or identifiers.
   function rejectedSessionCaption(initData){
+    const generic="Сеанс Telegram не подтверждён";
+    if(/%(?![0-9a-f]{2})/i.test(initData)||/(?:^|&)[^=&]*(?:&|$)/.test(initData))return generic;
     const params=new URLSearchParams(initData);
-    if(!params.has("signature"))return "Telegram не передал подпись запуска";
-    const issued=Number(params.get("auth_date"));
-    if(Number.isFinite(issued)&&issued>0&&Date.now()/1000-issued>600)return "Сеанс истёк: откройте заново";
-    return "Сеанс Telegram не подтверждён";
+    const names=[...params.keys()];
+    if(new Set(names).size!==names.length)return generic;
+    const hasSignature=Boolean(params.get("signature")?.trim());
+    if(!hasSignature)return "Telegram не передал подпись запуска";
+    const authDate=params.get("auth_date");
+    if(!/^\d{1,12}$/.test(authDate??"")||Number(authDate)<=0)return "Данные сеанса Telegram неполные";
+    if(Date.now()/1000-Number(authDate)>600)return "Сеанс истёк: откройте заново";
+    return generic;
   }
   async function checkAccess(){
     if(current!=="games"||card.dataset.state==="loading")return;
