@@ -1,0 +1,36 @@
+/* BOI Games. Scoped to brand switcher and new section; existing tabs are untouched. */
+.boi-app-switch {position:relative; min-width:0; isolation:isolate; z-index:51}
+.boi-app-switch::before {content:"";position:absolute;inset:5px -5px -5px 5px;z-index:-1;pointer-events:none;border-radius:9999px;border:1px solid rgba(255,255,255,.82);background:linear-gradient(180deg,rgba(244,251,255,.55),rgba(192,225,249,.42));box-shadow:inset 0 1px 1px rgba(255,255,255,.65)}
+header .boi-brand-button {width:100%; min-width:0; white-space:nowrap; cursor:pointer; padding-inline:6px; min-height:47px; transition:transform .18s ease,filter .18s ease}
+.boi-brand-button:hover {filter:brightness(1.02)}
+.boi-brand-button:active {transform:translate(1px,1px)}
+.boi-brand-button:focus-visible,.boi-app-choice:focus-visible,.boi-g-cta:focus-visible {outline:2px solid #067bd0;outline-offset:3px}
+.boi-app-menu[hidden],#tab-games [hidden] {display:none!important}
+.boi-app-menu {position:absolute;left:50%;top:calc(100% + 13px);width:min(235px,calc(100vw - 28px));transform:translateX(-50%);padding:6px;border-radius:21px;border:1.4px solid rgba(255,255,255,.97);background:linear-gradient(180deg,rgba(248,252,255,.95),rgba(214,234,249,.92));backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:0 10px 24px rgba(48,81,110,.21);animation:boiMenuIn .19s ease-out;z-index:60}
+@keyframes boiMenuIn {from{opacity:0;transform:translate(-50%,-6px) scale(.98)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.boi-app-choice {display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;text-align:left;border-radius:15px;padding:0 15px;font-size:15px;font-weight:650;color:#163851}
+.boi-app-choice+.boi-app-choice {margin-top:3px}
+.boi-app-choice:hover,.boi-app-choice[aria-current="true"] {background:rgba(249,253,255,.85);box-shadow:inset 0 0 0 1px white}
+.boi-choice-mark {font-size:18px;color:#0aa7df;font-weight:750}
+#tab-games {margin-inline:-2px;padding-top:24px;padding-bottom:24px}
+.boi-games-active .bottom-nav {display:none!important}
+.boi-games-active .app-shell>main {padding-bottom:32px}
+.boi-games-active .bubble {pointer-events:none}
+.boi-g-project {box-sizing:border-box;position:relative;width:100%;height:372px;border:1.5px solid white;border-radius:27px;background:linear-gradient(180deg,rgba(240,249,254,.94),rgba(211,236,249,.90));box-shadow:0 14px 36px rgba(72,110,140,.18);overflow:hidden}
+.boi-g-title {position:absolute;top:15px;left:17px;right:15px;height:32px;margin:0;padding-top:2px;font-size:24px;font-weight:750;line-height:1.2;color:#163851;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boi-g-preview {position:absolute;top:56px;left:15px;right:15px;height:209px;border:1.4px solid white;border-radius:20px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(251,253,255,.72),rgba(230,244,254,.36) 46%,transparent 76%),linear-gradient(180deg,#eaf6ff,#c1e0f6)}
+.boi-g-lock {width:78px;height:78px;display:grid;place-items:center;border:1.5px solid white;border-radius:23px;background:linear-gradient(180deg,#f5fcff,#d4e9f9);color:#537a9f;box-shadow:0 0 30px rgba(255,255,255,.75),0 6px 16px rgba(120,150,173,.10),inset 0 0 0 1px rgba(160,202,229,.45)}
+.boi-g-lock svg {width:45px;height:49px}
+#boiGamesCover {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:boiCoverIn .23s ease}
+@keyframes boiCoverIn {from{opacity:.15}to{opacity:1}}
+.boi-g-caption {position:absolute;top:274px;left:15px;right:15px;height:24px;display:flex;align-items:center;justify-content:center;text-align:center;margin:0;color:#4e677e;font-size:13.5px;font-weight:400;line-height:1.15;overflow:hidden;white-space:normal}
+.boi-g-cta {box-sizing:border-box;position:absolute;top:305px;left:15px;right:15px;width:calc(100% - 30px);height:48px;display:grid;place-content:center;border-radius:24px;background:linear-gradient(180deg,#48bdff,#0877d7);color:white;font-size:18px;font-weight:750;line-height:1;box-shadow:0 6px 0 #0758b5;text-shadow:0 1px 2px rgba(18,91,163,.15);isolation:isolate;white-space:nowrap}
+.boi-g-cta::before {content:"";position:absolute;top:4px;left:6.7%;right:6.7%;height:19px;border-radius:16px;background:linear-gradient(180deg,#d9f5ff,#59beef);z-index:-1;pointer-events:none}
+.boi-g-cta:active:not(:disabled) {transform:translateY(3px);box-shadow:0 3px 0 #0758b5}
+.boi-g-cta:disabled {opacity:.77;cursor:default}
+.boi-g-spinner {width:38px;height:38px;border:3px solid #a6cde8;border-top-color:#228bc6;border-radius:50%;animation:boiSpin .85s linear infinite}
+@keyframes boiSpin {to{transform:rotate(360deg)}}
+.boi-g-project[data-state="granted"] .boi-g-preview {background:#eaf6ff}
+.boi-g-project[data-state="error"] .boi-g-caption {color:#8e493d}
+@media(max-width:350px) {header .boi-brand-button {padding-inline:3px}.boi-brand-button .tracking-wide{letter-spacing:0}.boi-brand-button .font-bold{font-size:14px}.boi-g-title{font-size:23px}.boi-g-caption{font-size:12.5px}.boi-g-cta{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce) {.boi-app-menu,#boiGamesCover,.boi-g-spinner,.boi-brand-button{animation:none!important;transition:none!important}}
