@@ -1,0 +1,63 @@
+/* Approved BOI Aero admin extension. Scoped: unchanged legacy ЦБ when Games is unavailable. */
+#boiGamesAdminMenuBtn[hidden],#adminModal [hidden]{display:none!important}
+#adminModal.boiga-active{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important}
+#boiAdminDialog.boiga-expanded{background:linear-gradient(135deg,rgba(255,255,255,.83),rgba(236,247,255,.60) 50%,rgba(255,255,255,.74));padding:0!important;display:flex;flex-direction:column;overflow:hidden;max-height:90dvh;max-height:min(90dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px))}
+#boiAdminDialog.boiga-expanded>*{position:relative;z-index:1;margin-top:0!important;margin-bottom:0!important}
+#boiAdminDialog.boiga-expanded::before{z-index:0}
+#boiAdminDialog.boiga-expanded #boiAdminHeader{padding:15px 16px 10px;flex-shrink:0;gap:10px}
+#boiAdminDialog.boiga-expanded #boiAdminTitle{font-size:17px;font-weight:800;letter-spacing:-.02em;color:#142c46}
+#boiAdminDialog.boiga-expanded #boiAdminBankPanel{overflow:auto;min-height:0;padding:0 16px 16px}
+#adminModal .boiga-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:3px;margin:0 16px 10px!important;border-radius:999px;background:rgba(224,241,252,.65);border:1px solid rgba(255,255,255,.94);flex-shrink:0}
+#adminModal .boiga-tabs.boiga-only-games{grid-template-columns:1fr}
+#adminModal .boiga-tabs button{border:0;border-radius:999px;min-height:37px;background:transparent;font-size:13px;font-weight:750;color:#50708a}
+#adminModal .boiga-tabs button[aria-selected="true"]{background:linear-gradient(white,rgba(255,255,255,.72));box-shadow:0 1px 5px rgba(22,77,122,.1),inset 0 1px 0 white;color:#075da0}
+#adminModal .boiga-scroll{overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;padding:0 16px 16px;color:#142c46;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+#adminModal .boiga-group{margin:0 0 13px}#adminModal .boiga-group:last-child{margin:0}
+#adminModal .boiga-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0 9px}
+#adminModal .boiga-section-head h2{font-size:13px;font-weight:800;margin:0;letter-spacing:-.01em}#adminModal .boiga-counter{font-size:11px;font-weight:700;color:#47718c}
+#adminModal .boiga-grantform,#adminModal .boiga-list,#adminModal .boiga-history{border-radius:17px;overflow:hidden}
+#adminModal .boiga-grantform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:9px}
+#adminModal .boiga-field{width:100%;min-width:0;background:rgba(255,255,255,.91);border:1px solid #cce4f6;box-shadow:inset 0 1px 2px rgba(22,64,100,.04);border-radius:12px;padding:9px 10px;min-height:44px;font-size:13px;font-weight:650;color:#142c46}
+#adminModal .boiga-field::placeholder{color:#608095;font-weight:550}
+#adminModal .boiga-action,.boiga-confirm .boiga-action{position:relative;min-height:44px;border-radius:999px;padding:9px 13px;font-weight:780;font-size:12px;background:linear-gradient(135deg,#fff9,#ebf8ff66);border:1px solid rgba(255,255,255,.94);color:#17466f;box-shadow:0 5px 12px rgba(25,82,130,.09),inset 0 1px 1px white;white-space:nowrap;transition:transform .12s,background .12s;touch-action:manipulation}
+#adminModal .boiga-action:active,#adminModal .boiga-menu:active{transform:scale(.97)}
+#adminModal .boiga-primary{color:#07558d;background:linear-gradient(180deg,#f9fdff,#d5efff);border-color:#fff;outline:1px solid #b9ddf4;outline-offset:-2px}
+#adminModal .boiga-action svg{width:15px;height:15px;display:inline-block;vertical-align:-3px;margin-right:3px}
+#adminModal .boiga-list{margin-top:8px}
+#adminModal .boiga-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:9px 8px 9px 11px;min-height:63px}
+#adminModal .boiga-row+.boiga-row{border-top:1px solid #d5e5ee}
+#adminModal .boiga-id{font-weight:780;font-size:13px;letter-spacing:.01em;line-height:1.25;overflow-wrap:anywhere}
+#adminModal .boiga-meta{display:block;font-size:10px;color:#526a80;font-weight:580;margin-top:3px;line-height:1.25}
+#adminModal .boiga-perm{display:flex;align-items:center;gap:4px;border:0;background:transparent;color:#486982;font-size:9.5px;font-weight:650;padding:0 2px;min-height:44px}
+#adminModal .boiga-switch{display:inline-block;width:33px;height:20px;position:relative;border-radius:999px;background:#c1d5e2;border:1px solid #c5d8e6;box-shadow:inset 0 1px 3px #57748a32;flex:none}
+#adminModal .boiga-switch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:100%;background:#fff;box-shadow:0 1px 3px #315b8340;transition:transform .16s}
+#adminModal .boiga-perm[aria-checked="true"]{color:#0a6598}#adminModal .boiga-perm[aria-checked="true"] .boiga-switch{background:linear-gradient(#63b7f4,#268cda);border-color:#68abe1}#adminModal .boiga-perm[aria-checked="true"] .boiga-switch::after{transform:translateX(13px)}
+#adminModal .boiga-menu{width:39px;height:40px;padding:0;border-radius:12px;border:1px solid white;background:#e8f4fc;color:#365b77;font-weight:850;font-size:19px;line-height:1}
+#adminModal .boiga-list-help{font-size:10px;color:#526a80;font-weight:580;margin:6px 2px 0}
+#adminModal .boiga-invite-actions{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+#adminModal .boiga-clear{font-size:11px;color:#9c3553;border:0;background:transparent;padding:5px 6px;min-height:44px;font-weight:700;white-space:normal;text-align:center;max-width:124px;line-height:1.25}
+#adminModal .boiga-created{padding:10px;margin:8px 0;border-radius:15px}
+#adminModal .boiga-created p{margin:0 0 6px;color:#20597f;font-size:11px;font-weight:750}
+#adminModal .boiga-copy-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}#adminModal .boiga-copy-line .boiga-field{font-size:11px}
+#adminModal .boiga-history{margin-top:8px;padding:0 10px}#adminModal .boiga-history summary{font-size:12px;font-weight:750;min-height:42px;padding:13px 2px;cursor:pointer;color:#285d85}
+#adminModal .boiga-inv-row{display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid #d5e5ee;padding:10px 2px}
+#adminModal .boiga-inv-row .boiga-id{font-size:12px}#adminModal .boiga-status{font-size:10px;font-weight:750;line-height:1.3;text-align:right;max-width:120px;color:#5d7180}#adminModal .boiga-status.unused{color:#2078a7}
+#adminModal .boiga-foot{font-size:10px;color:#4a6b80;line-height:1.35;margin:10px 1px 0}
+#adminModal .boiga-notice{font-size:12px;font-weight:650;color:#105f8e;background:#f7fdffdc;padding:9px 11px;border-radius:13px;border:1px solid white;margin:0 0 10px}
+#adminModal .boiga-notice.error,#adminModal .boiga-warning{color:#923e44;background:#fff2f1e6}
+#adminModal .boiga-warning{font-size:11px;padding:8px;border-radius:10px;margin:8px 0}
+#adminModal .boiga-empty{padding:15px;text-align:center;color:#5a7181;font-size:12px}
+#adminModal .boiga-more,#adminModal .boiga-pager button{display:inline-block;min-height:38px;border:0;border-radius:10px;background:#fff6;font-size:12px;font-weight:700;color:#235a82;padding:6px 10px}
+#adminModal .boiga-more{width:100%;margin-bottom:8px}#adminModal .boiga-pager{display:flex;justify-content:space-between;gap:8px;margin:6px 0}
+#adminModal .boiga-pager button:only-child{margin-left:auto}
+#adminModal .boiga-scroll button:disabled{opacity:.45;cursor:default}
+#adminModal .boiga-scroll :is(button,input,summary):focus-visible,#adminModal .boiga-tabs button:focus-visible,.boiga-confirm button:focus-visible{outline:2px solid #1977c7;outline-offset:3px}
+.boiga-confirm{position:fixed;inset:0;margin:auto;background:linear-gradient(145deg,#f4fbff,#d8ecf7);color:#142c46;border:1px solid white;border-radius:23px;width:min(330px,calc(100% - 34px));padding:18px;box-shadow:0 14px 40px #153d6550;outline:1px solid #bfd9ea;outline-offset:-2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.boiga-confirm::backdrop{background:#142e4560;backdrop-filter:blur(2px)}
+.boiga-confirm h3{font-size:16px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}.boiga-confirm p{font-size:12px;line-height:1.5;color:#456174;margin:0 0 14px;overflow-wrap:anywhere}
+.boiga-confirm .boiga-dialog-actions{display:grid;grid-template-columns:1fr 1.15fr;gap:8px}.boiga-confirm .boiga-danger{color:#9e3750;background:linear-gradient(#fff9f9,#fbdce0);border-color:white}
+@media (max-width:350px){#adminModal.boiga-active{padding-left:8px!important;padding-right:8px!important}#boiAdminDialog.boiga-expanded #boiAdminHeader{padding-left:12px;padding-right:12px}#adminModal .boiga-tabs{margin-left:12px!important;margin-right:12px!important}#adminModal .boiga-scroll{padding-left:12px;padding-right:12px}#adminModal .boiga-row{gap:4px;padding-left:9px}#adminModal .boiga-perm{gap:3px;font-size:9px}#adminModal .boiga-menu{width:34px}#adminModal .boiga-action{padding-left:10px;padding-right:10px}#adminModal .boiga-grantform{padding:7px}}
+@media (prefers-reduced-motion:reduce){#adminModal .boiga-action,#adminModal .boiga-switch::after{transition:none}}
+/* A confirmed newly created link remains copyable through transient list errors. No stale list/actions. */
+#adminModal .boiga-link-only .boiga-group:first-child,
+#adminModal .boiga-link-only :is(.boiga-section-head,.boiga-invite-actions,.boiga-history,.boiga-foot,.boiga-warning){display:none!important}

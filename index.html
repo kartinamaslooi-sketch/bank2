@@ -669,6 +669,8 @@
 
   <link rel="stylesheet" href="games.css">
   <script src="games.js" defer></script>
+  <link rel="stylesheet" href="games-admin.css">
+  <script src="games-admin.js" defer></script>
 </head>
 <body>
   <!-- Splash Screen: logo2.mp4 -->
@@ -724,6 +726,7 @@
             <button type="button" data-settings-action="meters" class="w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] font-bold text-slate-800 hover:bg-white/70 active:scale-[0.98] transition">Счётчики (Meter)</button>
             <button type="button" data-settings-action="requisites" class="w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] font-bold text-slate-800 hover:bg-white/70 active:scale-[0.98] transition">Мои реквизиты</button>
             <button type="button" id="settingsAdminBtn" data-settings-action="admin" class="hidden w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] font-bold text-slate-800 hover:bg-white/70 active:scale-[0.98] transition">Админ-панель ЦБ</button>
+            <button type="button" id="boiGamesAdminMenuBtn" data-settings-action="games-admin" class="hidden w-full text-left px-3.5 py-2.5 rounded-xl text-[13px] font-bold text-slate-800 hover:bg-white/70 active:scale-[0.98] transition" hidden>Админ-панель Games</button>
           </div>
         </div>
       </header>
@@ -2188,7 +2191,7 @@
     let merchPhotoIdx = 0;
 
     function showModal(id) { const m = document.getElementById(id); m.classList.remove("hidden"); m.classList.add("flex"); }
-    function hideModal(id) { const m = document.getElementById(id); m.classList.add("hidden"); m.classList.remove("flex"); }
+    function hideModal(id) { const m = document.getElementById(id); m.classList.add("hidden"); m.classList.remove("flex"); if(id==="adminModal")window.dispatchEvent(new Event("boi:admin-close")); }
 
     function cartTotalQty() { return cart.reduce((s, x) => s + x.qty, 0); }
 
@@ -3289,7 +3292,9 @@
       }
       const list = document.getElementById("adminRequestsList");
       if (list) list.innerHTML = '<div class="text-xs text-slate-500 py-2">Загрузка…</div>';
+      const wasOpen = !document.getElementById("adminModal").classList.contains("hidden");
       showModal("adminModal");
+      if (!wasOpen) window.dispatchEvent(new Event("boi:bank-admin-open"));
       const sb = getSb();
       if (!sb) {
         if (list) list.innerHTML = '<div class="text-xs text-slate-500 py-2">Сервер не подключён</div>';
@@ -3459,7 +3464,7 @@
       };
       profileBillModal.addEventListener("click",e=>{if(e.target===profileBillModal)closeProfileBill();});
       document.getElementById("openBillBtn").addEventListener("click",()=>{profileBillImage.src="bill.png";profileBillModal.classList.remove("hidden");profileBillModal.classList.add("flex");});
-      document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeProfileBill();closeDebtModal();closePollModal();hideModal("topupModal");hideModal("withdrawModal");hideModal("requisitesModal");hideModal("adminModal");document.getElementById("settingsMenu").classList.add("hidden");}});
+      document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(document.getElementById("boiGamesAdminConfirm")?.open)return;closeProfileBill();closeDebtModal();closePollModal();hideModal("topupModal");hideModal("withdrawModal");hideModal("requisitesModal");hideModal("adminModal");document.getElementById("settingsMenu").classList.add("hidden");}});
 
       // Settings gear menu
       const settingsBtn = document.getElementById("settingsBtn");
@@ -3468,6 +3473,7 @@
         e.stopPropagation();
         settingsMenu.classList.toggle("hidden");
         settingsBtn.setAttribute("aria-expanded", settingsMenu.classList.contains("hidden") ? "false" : "true");
+        window.dispatchEvent(new CustomEvent("boi:settings-change",{detail:{open:!settingsMenu.classList.contains("hidden")}}));
       });
       document.addEventListener("click", e => {
         if (!settingsMenu.classList.contains("hidden") && !settingsMenu.contains(e.target) && e.target !== settingsBtn) {
@@ -3482,6 +3488,7 @@
         if (act === "meters") switchTab("meters");
         else if (act === "requisites") openRequisitesModal();
         else if (act === "admin") openAdminPanel();
+        else if (act === "games-admin") window.dispatchEvent(new Event("boi:games-admin-open"));
       });
 
       // Top-up modal
@@ -3886,11 +3893,16 @@ document.getElementById("closeVideoModalBtn").addEventListener("click",()=>{cons
 
   <!-- Админ-панель ЦБ -->
   <div id="adminModal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-slate-950/45 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Админ-панель">
-    <div class="aero-glass rounded-[28px] p-5 w-full max-w-[380px] space-y-3 max-h-[90dvh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <div class="text-[16px] font-extrabold text-slate-900">Админ-панель ЦБ</div>
+    <div id="boiAdminDialog" class="aero-glass rounded-[28px] p-5 w-full max-w-[380px] space-y-3 max-h-[90dvh] overflow-y-auto">
+      <div id="boiAdminHeader" class="flex items-center justify-between">
+        <div id="boiAdminTitle" class="text-[16px] font-extrabold text-slate-900">Админ-панель ЦБ</div>
         <button id="adminCloseBtn" type="button" class="w-9 h-9 rounded-full aero-glass-inner flex items-center justify-center text-slate-700 text-xl" style="line-height:1;padding:0">×</button>
       </div>
+      <div id="boiAdminTabs" class="boiga-tabs" role="tablist" aria-label="Раздел админ-панели" hidden>
+        <button id="boiAdminBankTab" type="button" role="tab" aria-controls="boiAdminBankPanel" aria-selected="true">ЦБ</button>
+        <button id="boiAdminGamesTab" type="button" role="tab" aria-controls="boiAdminGamesPanel" aria-selected="false" hidden>Games</button>
+      </div>
+      <div id="boiAdminBankPanel" class="space-y-3" role="tabpanel" aria-labelledby="boiAdminBankTab">
       <div class="text-[13px] font-bold text-slate-800">Входящие заявки</div>
       <div id="adminRequestsList" class="space-y-2 max-h-[36vh] overflow-y-auto"></div>
       <div class="aero-glass-inner rounded-2xl p-3 space-y-2">
@@ -3907,8 +3919,43 @@ document.getElementById("closeVideoModalBtn").addEventListener("click",()=>{cons
           <button id="adminPollCloseNo" type="button" class="rounded-full py-2.5 text-[12px] font-extrabold bg-rose-500/90 text-white">Закрыть исход: Нет</button>
         </div>
       </div>
+      </div>
+      <div id="boiAdminGamesPanel" class="boiga-scroll" role="tabpanel" aria-labelledby="boiAdminGamesTab" hidden>
+        <div id="boiAdminNotice" class="boiga-notice" role="status" hidden></div>
+        <button id="boiAdminRetry" type="button" class="boiga-more" hidden>Повторить запрос</button>
+        <div id="boiAdminData" hidden>
+          <section class="boiga-group">
+            <div class="boiga-section-head"><h2>Допущенные</h2><span id="boiGrantCount" class="boiga-counter"></span></div>
+            <form id="boiGrantForm" class="boiga-grantform aero-glass-inner" novalidate>
+              <input id="boiGrantId" class="boiga-field" placeholder="Telegram ID" aria-label="Telegram ID" inputmode="numeric" pattern="[0-9]+" autocomplete="off" maxlength="20" required>
+              <button type="submit" class="boiga-action boiga-primary">Выдать допуск</button>
+            </form>
+            <div id="boiGrantList" class="boiga-list aero-glass-inner" aria-label="Список допущенных"></div>
+            <div id="boiGrantPager" class="boiga-pager" hidden></div>
+            <p class="boiga-list-help">Переключатель даёт право приглашать других.</p>
+          </section>
+          <section class="boiga-group">
+            <div class="boiga-section-head"><h2>Приглашения</h2><span id="boiUnusedCount" class="boiga-counter"></span></div>
+            <div class="boiga-invite-actions">
+              <button id="boiCreateInvite" type="button" class="boiga-action boiga-primary"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>Создать ссылку</button>
+              <button id="boiClearInvites" type="button" class="boiga-clear">Аннулировать<br>неиспользованные</button>
+            </div>
+            <p id="boiInvalidRecords" class="boiga-warning" role="status" hidden>Не удалось проверить весь список. Аннулирование временно недоступно.</p>
+            <div id="boiCreatedInvite" class="boiga-created aero-glass-inner" hidden>
+              <p>Новая ссылка</p><div class="boiga-copy-line"><input id="boiInviteLink" class="boiga-field" aria-label="Созданная ссылка" autocomplete="off" readonly><button id="boiCopyInvite" class="boiga-action" type="button">Копировать</button></div>
+            </div>
+            <details id="boiInviteHistory" class="boiga-history aero-glass-inner">
+              <summary id="boiInviteSummary">История приглашений</summary><div id="boiInviteList"></div><div id="boiInvitePager" class="boiga-pager" hidden></div>
+            </details>
+            <p class="boiga-foot">Ссылка доступна для копирования только сразу после создания.</p>
+          </section>
+        </div>
+      </div>
     </div>
   </div>
+  <dialog id="boiGamesAdminConfirm" class="boiga-confirm" aria-labelledby="boiConfirmTitle">
+    <form method="dialog"><h3 id="boiConfirmTitle"></h3><p id="boiConfirmText"></p><div class="boiga-dialog-actions"><button class="boiga-action" value="cancel" autofocus>Отмена</button><button id="boiConfirmAction" class="boiga-action boiga-danger" value="yes"></button></div></form>
+  </dialog>
 
   <!-- Split: реквизиты для доли -->
   <div id="splitReqModal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-slate-950/45 backdrop-blur-sm p-5" role="dialog" aria-modal="true">
