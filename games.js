@@ -130,6 +130,14 @@
   document.addEventListener("pointerdown",e=>{if(!menu.hidden&&!wrap.contains(e.target))openMenu(false)});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){openMenu(false);brand.focus()}});
   window.addEventListener("boi:tabchange",e=>{if(typeof e.detail?.name==="string")onTabChanged(e.detail.name)});
+  let inviteHintHandled=false;
+  window.addEventListener("boi:games-invite-hint",()=>{
+    if(inviteHintHandled||typeof window.switchTab!=="function")return;
+    inviteHintHandled=true;
+    if(current!=="games")window.switchTab("games");
+    // Never use a client-supplied code as authority or send it separately.
+    if(card.dataset.state==="idle")void checkAccess();
+  });
   button.addEventListener("click",()=>{
     if(card.dataset.state==="granted"&&project){
       const url=project.launchUrl;
