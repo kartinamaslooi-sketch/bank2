@@ -167,6 +167,10 @@
   tabs.forEach((tab, index) => tab.addEventListener('click', () => {
     cards.scrollTo({left: index * cards.clientWidth, behavior: motion.matches ? 'instant' : 'smooth'});
   }));
+  window.addEventListener('boi:games-show-2345', () => {
+    cards.scrollTo({left: cards.clientWidth, behavior: 'instant'});
+    syncTabs();
+  });
   cards.addEventListener('scroll', syncTabs, {passive: true});
   window.addEventListener('resize', syncTabs);
 })();

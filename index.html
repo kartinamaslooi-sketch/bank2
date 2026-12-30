@@ -668,7 +668,7 @@
 
 
   <link rel="stylesheet" href="games.css">
-  <script src="games.js" defer></script>
+  <script src="games.js?v=2345-link" defer></script>
   <link rel="stylesheet" href="games-admin.css">
   <script src="games-admin.js" defer></script>
 </head>
@@ -3281,6 +3281,11 @@
       const initialNavigation = !gamesPlainTabHintRead;
       gamesPlainTabHintRead = true;
       const param = getStartappParam();
+      if (initialNavigation && param === "games_2345") {
+        switchTab("games");
+        window.dispatchEvent(new Event("boi:games-show-2345"));
+        return;
+      }
       // BOI invite is a navigation hint only. The existing access endpoint verifies raw initData.
       const raw = window.Telegram?.WebApp?.initData;
       const rawInspectable = typeof raw !== "string" || raw.length <= 65536;
