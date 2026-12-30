@@ -912,18 +912,35 @@
 
       <!-- ================= GAMES (закрытый каталог) ================= -->
       <section id="tab-games" class="tab-panel" aria-label="Games">
-        <article class="boi-g-project" id="boiGamesCard" data-state="idle" aria-busy="false">
-          <h1 id="boiGamesTitle" class="boi-g-title">PROJECT 01</h1>
-          <div class="boi-g-preview">
-            <div id="boiGamesLock" class="boi-g-lock" aria-hidden="true">
-              <svg viewBox="0 0 50 54" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 23V18a11 11 0 1 1 22 0v5"/><rect x="7" y="23" width="36" height="28" rx="6"/><circle cx="25" cy="34" r="2.7" fill="currentColor" stroke="none"/><path d="M25 36v8"/></svg>
+        <div class="games-tabs" role="group" aria-label="Выбор игры">
+          <button type="button" aria-controls="games-cards" aria-pressed="true">Project 01</button>
+          <button type="button" aria-controls="games-cards" aria-pressed="false">23:45</button>
+        </div>
+        <div class="boi-g-slides" id="games-cards" tabindex="0" role="region" aria-label="Карточки игр">
+          <article class="boi-g-project" id="boiGamesCard" data-state="idle" aria-busy="false">
+            <h1 id="boiGamesTitle" class="boi-g-title">PROJECT 01</h1>
+            <div class="boi-g-preview">
+              <div id="boiGamesLock" class="boi-g-lock" aria-hidden="true">
+                <svg viewBox="0 0 50 54" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 23V18a11 11 0 1 1 22 0v5"/><rect x="7" y="23" width="36" height="28" rx="6"/><circle cx="25" cy="34" r="2.7" fill="currentColor" stroke="none"/><path d="M25 36v8"/></svg>
+              </div>
+              <div class="boi-g-spinner" id="boiGamesSpinner" aria-hidden="true" hidden></div>
+              <img id="boiGamesCover" alt="" decoding="async" hidden>
             </div>
-            <div class="boi-g-spinner" id="boiGamesSpinner" aria-hidden="true" hidden></div>
-            <img id="boiGamesCover" alt="" decoding="async" hidden>
-          </div>
-          <p class="boi-g-caption" id="boiGamesCaption" aria-live="polite">Только по приглашению</p>
-          <button type="button" class="boi-g-cta" id="boiGamesCheck">Проверить допуск</button>
-        </article>
+            <p class="boi-g-caption" id="boiGamesCaption" aria-live="polite">Только по приглашению</p>
+            <button type="button" class="boi-g-cta" id="boiGamesCheck">Проверить допуск</button>
+          </article>
+          <article class="boi-g-project boi-g-2345" aria-labelledby="boi2345Title">
+            <h2 class="boi-g-title" id="boi2345Title">23:45</h2>
+            <div class="boi-g-preview">
+              <img src="game-2345-cover.jpg" alt="23:45. Новогодняя квартира с ёлкой и героями игры" width="640" height="360">
+            </div>
+            <p class="boi-g-caption">Новогодняя 3D-игра</p>
+            <div class="game-platforms">
+              <a class="boi-g-cta" href="https://23-45.kartinamaslooi.workers.dev/mobile/">Телефон</a>
+              <a class="boi-g-cta" href="https://23-45.kartinamaslooi.workers.dev/pc/">ПК</a>
+            </div>
+          </article>
+        </div>
       </section>
     </main>
 

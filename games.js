@@ -154,3 +154,19 @@
   window.addEventListener("pageshow",e=>{if(e.persisted)clearGamesOnDeactivate()});
   onTabChanged(current);
 })();
+
+(() => {
+  const cards = document.querySelector('#games-cards');
+  if (!cards) return;
+  const tabs = [...document.querySelectorAll('.games-tabs button')];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function syncTabs() {
+    const current = cards.scrollLeft >= cards.clientWidth / 2 ? 1 : 0;
+    tabs.forEach((tab, index) => tab.setAttribute('aria-pressed', String(index === current)));
+  }
+  tabs.forEach((tab, index) => tab.addEventListener('click', () => {
+    cards.scrollTo({left: index * cards.clientWidth, behavior: motion.matches ? 'instant' : 'smooth'});
+  }));
+  cards.addEventListener('scroll', syncTabs, {passive: true});
+  window.addEventListener('resize', syncTabs);
+})();
